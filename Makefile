@@ -1,4 +1,4 @@
-.PHONY: hooks fetch-schema generate
+.PHONY: hooks
 
 SCHEMA_TAG  := v1.0.1
 SCHEMA_URL  := https://raw.githubusercontent.com/kjohnson0451/edgar-schemas/$(SCHEMA_TAG)/schemas/filing-envelope.schema.json
@@ -8,11 +8,3 @@ SCHEMA_FILE := $(SCHEMA_DIR)/filing-envelope.schema.json
 hooks:
 	pipx install --force pre-commit
 	pre-commit install --install-hooks
-
-fetch-schema:
-	mkdir -p $(SCHEMA_DIR)
-	curl -fsSL -o $(SCHEMA_FILE) $(SCHEMA_URL)
-
-# Options live in pyproject.toml under [tool.datamodel-codegen].
-generate: fetch-schema
-	uv run datamodel-codegen
